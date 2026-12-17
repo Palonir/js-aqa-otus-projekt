@@ -12,7 +12,8 @@ export default class TelegramReporter {
       return;
     }
 
-    const icon = results.success ? '✅' : '❌';
+    const success = results.numFailedTests === 0;
+    const icon = success ? '✅' : '❌';
     const message = [
       `${icon} Прогон тестов`,
       `Прошло: ${results.numPassedTests} из ${results.numTotalTests}`,
