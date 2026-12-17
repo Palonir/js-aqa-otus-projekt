@@ -8,15 +8,6 @@ import telegram from './TelegramService.ts';
  */
 export default class TelegramReporter {
   async onRunComplete(_contexts: unknown, results: AggregatedResult): Promise<void> {
-    console.log(
-      '[telegram] enable:',
-      config.enable,
-      '| chatId:',
-      config.chatId,
-      '| токен:',
-      config.token ? 'задан' : 'ПУСТО'
-    );
-
     if (!config.enable) {
       return;
     }
