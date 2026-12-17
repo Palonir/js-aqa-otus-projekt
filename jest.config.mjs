@@ -120,7 +120,8 @@ const config = {
         pageTitle: 'js-aqa-otus-projekt',
         expand: true
       }
-    ]
+    ],
+    '<rootDir>/services/telegramReporter.ts'
   ],
 
   // Automatically reset mock state before every test

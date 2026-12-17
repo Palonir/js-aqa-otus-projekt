@@ -35,6 +35,10 @@ jobs:
 
       - name: Прогоняем тесты
         run: npm test
+        env:
+          TEST_TELEGRAM_ENABLE: 'true'
+          TEST_TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TEST_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
       - name: Настраиваем Pages
         uses: actions/configure-pages@v5

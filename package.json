@@ -27,6 +27,7 @@
     "@types/node": "^26.6.12",
     "allure": "^3.33.0",
     "allure-jest": "^3.14.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jest": "^29.17.0",
@@ -39,8 +40,5 @@
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10"
   }
 }
