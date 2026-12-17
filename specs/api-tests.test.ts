@@ -9,7 +9,8 @@ import {
   getBook,
   addBookInUserList,
   deleteBookInUserList,
-  replaceBookInUserList
+  replaceBookInUserList,
+  deleteAllBooksFromUserList
 } from '../framework/services';
 import type { Credentials } from '../framework/types';
 import { ResponseValidator } from 'response-openapi-validator';
@@ -227,6 +228,10 @@ describe('POST /Books', () => {
 
   it('Добавление и удаление существующей книги', async () => {
     const { token } = await authUser(payload);
+
+    const resCleanup = await deleteAllBooksFromUserList(userID, token);
+    expect(resCleanup.status).toBe(204);
+
     const { res, body } = await addBookInUserList(userID, isbn, token);
 
     // expect(body).toEqual({
@@ -274,6 +279,9 @@ describe('PUT /Books', () => {
 
   it('Замена книги из списка', async () => {
     const { token } = await authUser(payload);
+
+    const resCleanup = await deleteAllBooksFromUserList(userID, token);
+    expect(resCleanup.status).toBe(204);
 
     const { res } = await addBookInUserList(userID, isbn, token);
     expect(res.status).toBe(201);
