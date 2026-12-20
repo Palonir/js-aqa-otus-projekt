@@ -49,7 +49,7 @@ jobs:
 
   deploy:
     needs: tests
-    if: always() && github.ref == 'refs/heads/main'
+    if: always() && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
