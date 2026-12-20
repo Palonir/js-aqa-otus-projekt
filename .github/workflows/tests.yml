@@ -19,9 +19,6 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Клонируем репозиторий
         uses: actions/checkout@v4
@@ -42,16 +39,36 @@ jobs:
           TEST_TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TEST_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
+      - name: Сохраняем отчёт как артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports
+          if-no-files-found: ignore
+
+  deploy:
+    needs: tests
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Скачиваем отчёт
+        uses: actions/download-artifact@v4
+        with:
+          name: reports
+          path: reports
+
       - name: Настраиваем Pages
         uses: actions/configure-pages@v5
 
-      - name: Упаковываем отчёт в артефакт
-        if: github.ref == 'refs/heads/main'
+      - name: Упаковываем отчёт для Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: reports
 
       - name: Публикуем отчёт
-        if: github.ref == 'refs/heads/main'
         id: deployment
         uses: actions/deploy-pages@v4
