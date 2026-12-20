@@ -39,7 +39,7 @@ describe('fullTrim', () => {
 
 describe('getTotal', () => {
   test('пустой массив → 0', () => {
-    expect(getTotal([])).toBe(1);
+    expect(getTotal([])).toBe(0);
   });
 
   test('сумма без скидки', () => {
