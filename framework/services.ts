@@ -219,3 +219,17 @@ export async function replaceBookInUserList(
 
   return { res, body };
 }
+
+/**
+ * Удаление ВСЕХ книг из списка пользователя (DELETE /Books).
+ * @param userID Идентификатор пользователя.
+ * @param token Токен для авторизации.
+ */
+export async function deleteAllBooksFromUserList(userID: string, token: string): Promise<Response> {
+  const res = await fetch(`${config.baseURL}/${config.uri.listBook}?UserId=${userID}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  return res;
+}

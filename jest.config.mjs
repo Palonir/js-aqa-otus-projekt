@@ -108,8 +108,21 @@ const config = {
   // Run tests from one or more projects
   // projects: undefined,
 
-  // Use this configuration option to add custom reporters to Jest
-  // reporters: undefined,
+  // Репортеры: default — привычный вывод в терминал,
+  // jest-html-reporters — HTML-отчёт в папку reports/
+  reporters: [
+    'default',
+    [
+      'jest-html-reporters',
+      {
+        publicPath: './reports',
+        filename: 'index.html',
+        pageTitle: 'js-aqa-otus-projekt',
+        expand: true
+      }
+    ],
+    '<rootDir>/services/telegramReporter.ts'
+  ],
 
   // Automatically reset mock state before every test
   // resetMocks: false,
