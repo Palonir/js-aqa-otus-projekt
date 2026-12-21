@@ -5,7 +5,15 @@ import jestPlugin from 'eslint-plugin-jest';
 
 export default [
   {
-    ignores: ['allure-report/**', 'allure-results/**', 'coverage/**']
+    ignores: [
+      'allure-report/**',
+      'allure-results/**',
+      'coverage/**',
+      'reports/**',
+      'playwright-report/**',
+      'test-results/**',
+      'blob-report/**'
+    ]
   },
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
   ...tseslint.configs.recommended,
