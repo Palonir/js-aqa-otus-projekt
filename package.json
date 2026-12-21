@@ -20,9 +20,14 @@
     "lint": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "allure:report": "npx allure serve"
+    "allure:report": "npx allure serve",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "allure": "^3.33.0",

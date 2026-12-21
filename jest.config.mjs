@@ -165,7 +165,7 @@ const config = {
   transform: {
     '^.+\\.tsx?$': ['ts-jest', { useESM: true }]
   },
-  extensionsToTreatAsEsm: ['.ts']
+  extensionsToTreatAsEsm: ['.ts'],
 
   // Options that will be passed to the testEnvironment
   // testEnvironmentOptions: {},
@@ -180,9 +180,7 @@ const config = {
   // ],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
-  // testPathIgnorePatterns: [
-  //   "/node_modules/"
-  // ],
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/']
 
   // The regexp pattern or array of patterns that Jest uses to detect test files
   // testRegex: [],
